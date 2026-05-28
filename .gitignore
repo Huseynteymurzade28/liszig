@@ -1,0 +1,8 @@
+zig-out/
+zig-cache/
+.zig-cache/
+
+# OS artefacts
+.DS_Store
+Thumbs.db
+desktop.ini
