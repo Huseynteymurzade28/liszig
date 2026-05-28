@@ -49,6 +49,30 @@ zig build run
 ./zig-out/bin/ziglisp
 ```
 
+### Run a Lisp file
+
+```sh
+./zig-out/bin/ziglisp script.lisp
+```
+
+The interpreter reads the file, evaluates every top-level expression in order, prints results to stdout, then exits.
+
+Example `hello.lisp`:
+
+```scheme
+(define (greet name)
+  (display "Hello, ")
+  (display name)
+  (newline))
+
+(greet "world")
+```
+
+```sh
+$ ./zig-out/bin/ziglisp hello.lisp
+Hello, world
+```
+
 ---
 
 ## Usage
@@ -178,7 +202,6 @@ Goodbye!
 - [ ] Tail-call optimisation (TCO) — eliminate stack growth in tail position
 - [ ] Proper tail calls in `cond` and `let`
 - [ ] `define-syntax` / `syntax-rules` macro system
-- [ ] File execution: `ziglisp script.lisp`
 - [ ] `apply` and `map` as built-ins
 - [ ] Numeric tower: exact integers, rationals
 - [ ] String library: `string-length`, `substring`, `string-append`
